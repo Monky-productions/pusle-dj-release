@@ -1,8 +1,21 @@
 {
   "version": 1,
-  "updated": 1797315428384,
+  "updated": 1797315452573,
   "announcement": null,
-  "packs": [],
+  "packs": [
+    {
+      "id": "902e09f8",
+      "files": [],
+      "name": "fsdfsdsdfsfd",
+      "description": "fsdfsfsddsf",
+      "genre": "house",
+      "bpm": "220",
+      "key": "A3",
+      "price": 40,
+      "url": "https://open.spotify.com/playlist/0cLqTGDw28rAaQimuTC3Hk",
+      "status": "publicado"
+    }
+  ],
   "plans": [],
   "donation": {
     "message": "",
