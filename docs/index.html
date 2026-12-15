@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08080c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Pulse</title>
+<meta name="description" content="Pulse — agenda e perfil de DJ no celular.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #08080c; --s1: rgba(255,255,255,.04); --s2: rgba(255,255,255,.07); --s3: rgba(255,255,255,.11); --line: rgba(255,255,255,.08); --text: #f3f2f7; --muted: #8d8b9c; --dim: #5d5b6b;
+  --v: #8b5cf6; --p: #ff4dc4; --green: #3ddc97; --amber: #ffa94d; --red: #ff5c5c; --grad: linear-gradient(120deg, #8b5cf6, #b45cf6 45%, #ff4dc4);
+  --display: "Bricolage Grotesque", Inter, system-ui, sans-serif; --ease: cubic-bezier(.2,.8,.2,1); --spring: cubic-bezier(.34,1.56,.64,1);
+  --safe-b: env(safe-area-inset-bottom, 0px); --safe-t: env(safe-area-inset-top, 0px); }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+a.btn { text-decoration: none; color: inherit; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; min-height: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+.bg i { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .35; }
+.bg i:nth-child(1) { width: 420px; height: 420px; background: var(--v); top: -180px; left: -120px; }
+.bg i:nth-child(2) { width: 380px; height: 380px; background: var(--p); bottom: -200px; right: -140px; opacity: .22; }
+.wrap { max-width: 560px; margin: 0 auto; padding: calc(18px + var(--safe-t)) 18px calc(96px + var(--safe-b)); }
+.top { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.logo { width: 40px; height: 40px; border-radius: 12px; background: var(--grad); display: flex; align-items: center; justify-content: center; gap: 3px; box-shadow: 0 10px 28px -8px var(--v); }
+.logo i { width: 3px; border-radius: 3px; background: #fff; animation: eq 1.4s ease-in-out infinite; }
+.logo i:nth-child(1){height:9px;animation-delay:-.2s}.logo i:nth-child(2){height:17px;animation-delay:-.6s}.logo i:nth-child(3){height:24px;animation-delay:-.9s}.logo i:nth-child(4){height:18px;animation-delay:-.4s}.logo i:nth-child(5){height:11px;animation-delay:-1.1s}
+@keyframes eq { 50% { transform: scaleY(.45); } }
+.top h1 { margin: 0; font: 800 24px var(--display); letter-spacing: -.02em; flex: 1; }
+.top small { display: block; color: var(--muted); font: 600 10.5px Inter; letter-spacing: .16em; }
+.icon-btn { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: var(--muted); background: var(--s1); border: 1px solid var(--line); }
+h2 { font: 800 30px/1.05 var(--display); letter-spacing: -.03em; margin: 6px 0 14px; }
+.card { background: var(--s1); border: 1px solid var(--line); border-radius: 20px; padding: 16px; margin-bottom: 12px; backdrop-filter: blur(20px); animation: in .45s var(--ease) both; animation-delay: calc(var(--i, 0) * 45ms); }
+@keyframes in { from { opacity: 0; transform: translateY(10px); } }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; padding: 0 18px; border-radius: 14px; font-weight: 600; background: var(--s2); border: 1px solid var(--line); transition: transform .2s var(--spring); }
+.btn:active { transform: scale(.97); }
+.btn.grad { background: var(--grad); border-color: transparent; color: #fff; box-shadow: 0 14px 34px -12px var(--v); }
+.btn.discord { background: #5865f2; border-color: transparent; color: #fff; }
+.btn.full { width: 100%; }
+.btn.sm { height: 36px; padding: 0 12px; font-size: 13.5px; border-radius: 11px; }
+.muted { color: var(--muted); }
+input, select, textarea { width: 100%; height: 46px; padding: 0 14px; border-radius: 13px; background: rgba(0,0,0,.35); border: 1px solid var(--line); outline: none; font-size: 16px; }
+textarea { height: 90px; padding: 12px 14px; resize: vertical; }
+input:focus, select:focus, textarea:focus { border-color: var(--v); }
+label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+label > input, label > select, label > textarea { margin-top: 6px; color: var(--text); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.seg { display: flex; padding: 4px; border-radius: 14px; background: rgba(0,0,0,.35); border: 1px solid var(--line); margin-bottom: 14px; }
+.seg button { flex: 1; height: 38px; border-radius: 10px; color: var(--muted); font-weight: 600; font-size: 14px; }
+.seg button.on { background: var(--s3); color: var(--text); }
+.kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.kpi { padding: 14px; border-radius: 18px; background: var(--s1); border: 1px solid var(--line); }
+.kpi small { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; font-weight: 600; }
+.kpi b { display: block; font: 800 24px var(--display); margin-top: 2px; }
+.kpi b.g { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.gig { display: grid; grid-template-columns: 58px 1fr auto; gap: 12px; align-items: center; }
+.gd { text-align: center; padding: 8px 0; border-radius: 14px; background: var(--s2); }
+.gd b { display: block; font: 800 22px/1 var(--display); }
+.gd small { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.gig h3 { margin: 0; font-size: 15.5px; font-weight: 700; }
+.gig p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+.chip { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 7px; background: var(--s2); color: var(--muted); }
+.chip.confirmado { background: rgba(61,220,151,.15); color: var(--green); } .chip.proposta { background: rgba(255,169,77,.15); color: var(--amber); }
+.chip.realizado { background: rgba(139,92,246,.18); color: #b9a1ff; } .chip.cancelado { background: rgba(255,92,92,.14); color: var(--red); }
+.fee { text-align: right; font: 700 14px Inter; }
+.fee small { display: block; color: var(--amber); font-weight: 600; font-size: 11px; }
+.empty { text-align: center; padding: 40px 10px; color: var(--muted); }
+.empty .ic { width: 64px; height: 64px; margin: 0 auto 12px; border-radius: 20px; display: grid; place-items: center; background: var(--grad); color: #fff; }
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; justify-content: center; gap: 6px; padding: 10px 14px calc(10px + var(--safe-b)); background: linear-gradient(180deg, transparent, rgba(8,8,12,.92) 30%); }
+.tabbar > div { display: flex; gap: 4px; padding: 6px; border-radius: 20px; background: rgba(20,20,28,.9); border: 1px solid var(--line); backdrop-filter: blur(20px); }
+.tabbar button { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 92px; padding: 8px 0; border-radius: 14px; color: var(--muted); font-size: 11.5px; font-weight: 600; }
+.tabbar button.on { background: var(--s3); color: var(--text); }
+.fab { position: fixed; right: 18px; bottom: calc(92px + var(--safe-b)); z-index: 11; width: 58px; height: 58px; border-radius: 20px; background: var(--grad); color: #fff; display: grid; place-items: center; box-shadow: 0 18px 40px -12px var(--v); }
+.fab svg { width: 26px; height: 26px; }
+.sheet-wrap { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.55); backdrop-filter: blur(4px); display: flex; align-items: flex-end; animation: fade .2s both; }
+@keyframes fade { from { opacity: 0; } }
+.sheet { width: 100%; max-width: 560px; margin: 0 auto; max-height: 92vh; overflow: auto; background: #121219; border: 1px solid var(--line); border-radius: 26px 26px 0 0; padding: 10px 18px calc(18px + var(--safe-b)); animation: up .35s var(--ease) both; }
+@keyframes up { from { transform: translateY(40px); opacity: 0; } }
+.sheet .grab { width: 40px; height: 5px; border-radius: 4px; background: var(--s3); margin: 4px auto 14px; }
+.sheet h3 { margin: 0 0 14px; font: 800 22px var(--display); }
+.sheet .acts { display: flex; gap: 10px; margin-top: 6px; }
+.sheet .acts .btn { flex: 1; }
+.toast { position: fixed; left: 50%; bottom: calc(100px + var(--safe-b)); transform: translateX(-50%); z-index: 30; padding: 12px 18px; border-radius: 14px; background: rgba(28,28,38,.96); border: 1px solid var(--line); font-weight: 600; font-size: 14px; box-shadow: 0 20px 40px -12px #000; animation: up .3s var(--ease) both; max-width: 90vw; }
+/* perfil */
+.prof { text-align: center; }
+.banner { height: 150px; margin: -16px -16px 0; border-radius: 20px 20px 0 0; background: linear-gradient(120deg, rgba(139,92,246,.6), rgba(255,77,109,.45)) center/cover; position: relative; }
+.banner::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(transparent 45%, rgba(8,8,12,.75)); }
+.av { position: relative; width: 108px; height: 108px; margin: -56px auto 10px; border-radius: 50%; background: var(--grad); display: grid; place-items: center; font: 800 44px var(--display); color: #fff; box-shadow: 0 0 0 5px #0d0d13; overflow: hidden; z-index: 1; }
+.av img { width: 100%; height: 100%; object-fit: cover; }
+.prof h2 { margin: 0; font-size: 28px; }
+.meta { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; color: var(--muted); font-size: 13.5px; margin: 6px 0; }
+.plan { font: 700 11px Inter; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+.plan.pro { background: var(--grad); color: #fff; border-color: transparent; }
+.bio { margin: 10px auto; max-width: 420px; white-space: pre-line; }
+.socs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 4px; }
+.soc { height: 36px; padding: 0 14px; border-radius: 99px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); background: color-mix(in srgb, var(--c) 10%, transparent); text-decoration: none; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.tags span { font: 600 12px Inter; padding: 5px 10px; border-radius: 9px; background: rgba(139,92,246,.18); }
+.sec-t { text-align: left; font: 700 15px Inter; margin: 4px 0 10px; }
+.fav { display: flex; gap: 12px; align-items: center; text-align: left; }
+.fav .cv { width: 56px; height: 56px; border-radius: 12px; background: var(--grad) center/cover; flex: none; }
+.fav small { color: var(--v); font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.fav b { display: block; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stats div { padding: 12px 6px; border-radius: 14px; background: var(--s2); text-align: center; }
+.stats b { display: block; font: 800 22px var(--display); }
+.stats small { color: var(--muted); font-size: 11.5px; }
+.cta-app { display: block; text-align: center; margin-top: 18px; color: var(--muted); font-size: 13px; }
+.cta-app a { color: var(--text); font-weight: 700; }
+.link-box { display: flex; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 13px; background: rgba(0,0,0,.35); border: 1px solid var(--line); font-size: 13px; color: var(--muted); word-break: break-all; text-align: left; }
+.skel { height: 80px; border-radius: 18px; background: linear-gradient(90deg, var(--s1), var(--s2), var(--s1)); background-size: 200% 100%; animation: sk 1.2s linear infinite; margin-bottom: 12px; }
+@keyframes sk { to { background-position: -200% 0; } }
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i></div>
+<div class="wrap" id="app"><div class="skel"></div><div class="skel"></div></div>
+<nav class="tabbar" id="tabbar" hidden><div>
+  <button data-tab="agenda"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Agenda</button>
+  <button data-tab="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Perfil</button>
+</div></nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script>
+// Chaves públicas (anon/publishable): só dão acesso ao que as regras de segurança do banco permitem.
+const SB_URL = "https://svsntczajrfycgtyejyb.supabase.co";
+const SB_KEY = "sb_publishable_miRfE4HQxQIHV18rwoGUiw_cjKP0CEv";
+const sb = supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: "pkce", persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+const HERE = location.origin + location.pathname;
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = (n) => (Number(n) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+const I = {
+  plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  out: '<svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg>',
+  cal: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>',
+  share: '<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>',
+  mail: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>',
+};
+const SOCIALS = [["instagram", "Instagram", "#e1306c"], ["spotify", "Spotify", "#1ed760"], ["soundcloud", "SoundCloud", "#ff5500"], ["beatport", "Beatport", "#a3e635"], ["youtube", "YouTube", "#ff3b3b"], ["tiktok", "TikTok", "#25f4ee"], ["mixcloud", "Mixcloud", "#5b7cfa"]];
+function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2800); }
+function sheet(html, onMount) {
+  const w = document.createElement("div"); w.className = "sheet-wrap";
+  w.innerHTML = `<div class="sheet"><div class="grab"></div>${html}</div>`;
+  document.body.appendChild(w);
+  const close = () => w.remove();
+  w.addEventListener("click", (e) => { if (e.target === w || e.target.closest("[data-close]")) close(); });
+  onMount?.(w.firstElementChild, close);
+  return close;
+}
+const topbar = (right = "") => `<div class="top"><div class="logo"><i></i><i></i><i></i><i></i><i></i></div><div style="flex:1"><h1>Pulse</h1><small>DJ STUDIO</small></div>${right}</div>`;
+
+/* ═══════════ Perfil público (link na bio): ?u=handle ═══════════ */
+async function publicPage(handle) {
+  const app = $("#app");
+  const { data: p } = await sb.from("public_profiles").select("*").eq("handle", handle).maybeSingle();
+  if (!p) { app.innerHTML = topbar() + `<div class="empty"><div class="ic">?</div><h2>Perfil não encontrado</h2><p>Esse DJ não existe ou deixou o perfil privado.</p></div>`; return; }
+  document.title = `${p.display_name} · Pulse`;
+  let gigs = [];
+  if (p.show_gigs) { const { data } = await sb.from("public_gigs").select("gig_date,city").eq("user_id", p.id).gte("gig_date", today()).order("gig_date").limit(10); gigs = data || []; }
+  const st = p.stats;
+  app.innerHTML = topbar() + profileCard(p, gigs, st) + `<p class="cta-app">Feito com o <a href="${HERE}">Pulse</a> — o app para DJs.</p>`;
+}
+function profileCard(p, gigs, st) {
+  const socials = SOCIALS.filter(([k]) => p.socials?.[k]);
+  const fav = p.fav_track;
+  return `<div class="card prof">
+      <div class="banner" style="${p.banner_url ? `background-image:url('${esc(p.banner_url)}')` : ""}"></div>
+      <div class="av">${p.avatar_url ? `<img src="${esc(p.avatar_url)}" alt="">` : esc((p.display_name || "D")[0].toUpperCase())}</div>
+      <h2>${esc(p.display_name)}</h2>
+      <div class="meta"><span>@${esc(p.handle)}</span>${p.city ? `<span>📍 ${esc(p.city)}</span>` : ""}${p.plan ? `<span class="plan ${p.plan !== "free" ? "pro" : ""}">${esc(String(p.plan).toUpperCase())}</span>` : ""}</div>
+      ${p.bio ? `<p class="bio">${esc(p.bio)}</p>` : ""}
+      ${socials.length ? `<div class="socs">${socials.map(([k, l, c]) => `<a class="soc" style="--c:${c}" href="${esc(p.socials[k])}" target="_blank" rel="noopener">${l}</a>`).join("")}</div>` : ""}
+    </div>
+    ${fav ? `<div class="card fav" style="--i:1"><div class="cv" style="${fav.cover ? `background-image:url('${esc(fav.cover)}')` : ""}"></div><div style="flex:1;min-width:0"><small>Música favorita</small><b>${esc(fav.title)}</b><span class="muted">${esc(fav.artist || "")}</span></div>${fav.url ? `<a class="btn sm" href="${esc(fav.url)}" target="_blank" rel="noopener">Ouvir</a>` : ""}</div>` : ""}
+    ${gigs.length ? `<div class="card" style="--i:2"><div class="sec-t">📅 Próximos shows</div>${gigs.map((g) => { const [y, m, d] = (g.gig_date || g.date).split("-"); return `<div class="gig" style="grid-template-columns:58px 1fr;margin-bottom:8px"><div class="gd"><b>${d}</b><small>${MONTHS[+m - 1]} ${y.slice(2)}</small></div><h3>${esc(g.city || "Local a confirmar")}</h3></div>`; }).join("")}</div>` : ""}
+    ${st ? `<div class="card" style="--i:3"><div class="sec-t">🎛️ Estilo</div>${(st.topGenres || []).length ? `<div class="tags">${st.topGenres.map((g) => `<span>${esc(g.name)}</span>`).join("")}</div>` : ""}
+      <div class="stats" style="margin-top:12px"><div><b>${st.tracks ?? 0}</b><small>faixas</small></div><div><b>${st.avgBpm ?? "–"}</b><small>BPM médio</small></div><div><b>${st.gigsDone ?? 0}</b><small>shows</small></div></div></div>` : ""}`;
+}
+
+/* ═══════════ Login ═══════════ */
+function loginPage() {
+  $("#tabbar").hidden = true;
+  $("#app").innerHTML = topbar() + `
+    <h2>Sua agenda de DJ<br>no bolso.</h2>
+    <p class="muted" style="margin:-4px 0 22px">Entre com a mesma conta do Pulse no computador. Seus shows ficam sincronizados nos dois.</p>
+    <div class="card">
+      <button class="btn discord full" id="lgD">Entrar com Discord</button>
+      <div style="text-align:center;color:var(--dim);margin:14px 0;font-size:13px">ou receba um link no e-mail</div>
+      <label>E-mail<input id="lgE" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com"></label>
+      <button class="btn full" id="lgM">${I.mail} Enviar link de acesso</button>
+    </div>`;
+  $("#lgD").onclick = () => sb.auth.signInWithOAuth({ provider: "discord", options: { redirectTo: HERE, scopes: "identify email" } });
+  $("#lgM").onclick = async () => {
+    const email = $("#lgE").value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return toast("Digite um e-mail válido");
+    $("#lgM").disabled = true;
+    const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: HERE } });
+    $("#lgM").disabled = false;
+    toast(error ? error.message : "Link enviado! Abra o e-mail neste celular.");
+  };
+}
+
+/* ═══════════ App (logado) ═══════════ */
+const S = { user: null, profile: null, gigs: [], tab: "agenda", filter: "next" };
+async function app() {
+  $("#tabbar").hidden = false;
+  const { data: prof } = await sb.from("profiles").select("*").eq("id", S.user.id).maybeSingle();
+  S.profile = prof;
+  await loadGigs();
+  render();
+}
+async function loadGigs() {
+  const { data, error } = await sb.from("cloud_gigs").select("id,data,updated_at,deleted").eq("user_id", S.user.id);
+  if (error) { toast(error.message); return; }
+  S.gigs = data.filter((r) => !r.deleted).map((r) => ({ ...r.data, id: r.id }));
+}
+function render() {
+  $$("#tabbar button").forEach((b) => b.classList.toggle("on", b.dataset.tab === S.tab));
+  $(".fab")?.remove();
+  S.tab === "agenda" ? renderAgenda() : renderPerfil();
+}
+function renderAgenda() {
+  const t = today();
+  const live = S.gigs.filter((g) => g.status !== "cancelado");
+  const due = live.reduce((a, g) => a + Math.max(0, Number(g.fee || 0) - Number(g.paid || 0)), 0);
+  const next = live.filter((g) => g.date >= t && g.status !== "realizado");
+  let list = S.filter === "next" ? next.sort((a, b) => a.date.localeCompare(b.date)) : S.gigs.filter((g) => g.date < t || g.status === "realizado" || g.status === "cancelado").sort((a, b) => b.date.localeCompare(a.date));
+  $("#app").innerHTML = topbar(`<button class="icon-btn" id="out" title="Sair">${I.out}</button>`) + `
+    <div class="kpis"><div class="kpi"><small>Próximos</small><b>${next.length}</b></div><div class="kpi"><small>A receber</small><b class="g">${money(due)}</b></div></div>
+    <div class="seg"><button data-f="next" class="${S.filter === "next" ? "on" : ""}">Próximos</button><button data-f="past" class="${S.filter === "past" ? "on" : ""}">Realizados</button></div>
+    ${list.length ? list.map((g, i) => { const [y, m, d] = g.date.split("-"), rest = Number(g.fee || 0) - Number(g.paid || 0); return `<div class="card gig" data-gig="${esc(g.id)}" style="--i:${i}">
+        <div class="gd"><b>${d}</b><small>${MONTHS[+m - 1]} ${y.slice(2)}</small></div>
+        <div style="min-width:0"><h3>${esc(g.title || g.venue || "Show")}</h3><p>${[g.time, g.venue, g.city].filter(Boolean).map(esc).join(" · ") || "&nbsp;"}</p><span class="chip ${esc(g.status || "")}">${esc(g.status || "proposta")}</span></div>
+        <div class="fee">${Number(g.fee) ? money(g.fee) : ""}${rest > 0 && g.status !== "cancelado" ? `<small>falta ${money(rest)}</small>` : ""}</div></div>`; }).join("")
+      : `<div class="empty"><div class="ic">${I.cal}</div><p>${S.filter === "next" ? "Nenhum show marcado. Toque em + para adicionar." : "Nada por aqui ainda."}</p></div>`}`;
+  const fab = document.createElement("button"); fab.className = "fab"; fab.innerHTML = I.plus; fab.onclick = () => editGig(); document.body.appendChild(fab);
+  $("#out").onclick = async () => { if (confirm("Sair da conta neste celular?")) { await sb.auth.signOut(); location.replace(HERE); } };
+  $$("[data-f]").forEach((b) => (b.onclick = () => { S.filter = b.dataset.f; renderAgenda(); }));
+  $$("[data-gig]").forEach((c) => (c.onclick = () => editGig(S.gigs.find((g) => g.id === c.dataset.gig))));
+}
+function editGig(g) {
+  const v = g || { date: today(), status: "confirmado" };
+  sheet(`<h3>${g ? "Editar show" : "Novo show"}</h3>
+    <label>Nome do evento<input id="fT" value="${esc(v.title)}" placeholder="Ex.: Festa Neon"></label>
+    <div class="row2"><label>Data<input id="fD" type="date" value="${esc(v.date)}"></label><label>Horário<input id="fH" value="${esc(v.time)}" placeholder="23:00"></label></div>
+    <div class="row2"><label>Local<input id="fV" value="${esc(v.venue)}"></label><label>Cidade<input id="fC" value="${esc(v.city)}"></label></div>
+    <div class="row2"><label>Contratante<input id="fCl" value="${esc(v.client)}"></label><label>Contato<input id="fCt" value="${esc(v.contact)}" inputmode="tel"></label></div>
+    <div class="row2"><label>Cachê (R$)<input id="fF" value="${esc(v.fee ?? "")}" inputmode="decimal"></label><label>Já recebido (R$)<input id="fP" value="${esc(v.paid ?? "")}" inputmode="decimal"></label></div>
+    <label>Status<select id="fS">${["proposta", "confirmado", "realizado", "cancelado"].map((s) => `<option ${v.status === s ? "selected" : ""}>${s}</option>`).join("")}</select></label>
+    <label>Notas<textarea id="fN">${esc(v.notes)}</textarea></label>
+    <div class="acts">${g ? `<button class="btn" id="fDel" style="color:var(--red)">Excluir</button>` : `<button class="btn" data-close>Cancelar</button>`}<button class="btn grad" id="fOk">Salvar</button></div>`, (m, close) => {
+    const num = (id) => { const x = parseFloat($(id, m).value.replace(/\./g, "").replace(",", ".")); return isNaN(x) ? 0 : x; };
+    $("#fOk", m).onclick = async () => {
+      const date = $("#fD", m).value;
+      if (!date) return toast("Escolha a data");
+      const data = { ...(g ? pickGig(g) : { created: Date.now() }), title: $("#fT", m).value.trim(), date, time: $("#fH", m).value.trim(), venue: $("#fV", m).value.trim(), city: $("#fC", m).value.trim(),
+        client: $("#fCl", m).value.trim(), contact: $("#fCt", m).value.trim(), fee: num("#fF"), paid: num("#fP"), status: $("#fS", m).value, notes: $("#fN", m).value.trim() };
+      const id = g?.id || Math.random().toString(16).slice(2, 12);
+      const { error } = await sb.from("cloud_gigs").upsert({ user_id: S.user.id, id, data, updated_at: new Date().toISOString(), deleted: false }, { onConflict: "user_id,id" });
+      if (error) return toast(error.message);
+      close(); toast("Salvo — aparece no PC em instantes"); await loadGigs(); renderAgenda(); publishGigs();
+    };
+    if (g) $("#fDel", m).onclick = async () => {
+      if (!confirm("Excluir este show?")) return;
+      const { error } = await sb.from("cloud_gigs").upsert({ user_id: S.user.id, id: g.id, data: {}, updated_at: new Date().toISOString(), deleted: true }, { onConflict: "user_id,id" });
+      if (error) return toast(error.message);
+      close(); await loadGigs(); renderAgenda(); publishGigs();
+    };
+  });
+}
+const GIG_FIELDS = ["title", "date", "time", "venue", "city", "client", "contact", "fee", "paid", "status", "notes", "created"];
+const pickGig = (o) => Object.fromEntries(GIG_FIELDS.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
+// mantém a agenda pública (só data e cidade) igual à do PC
+async function publishGigs() {
+  if (!S.profile) return;
+  await sb.from("public_gigs").delete().eq("user_id", S.user.id);
+  const up = S.gigs.filter((g) => g.date >= today() && g.status !== "cancelado" && g.status !== "proposta").slice(0, 30);
+  if (S.profile.show_gigs && up.length) await sb.from("public_gigs").insert(up.map((g) => ({ user_id: S.user.id, gig_date: g.date, city: (g.city || "").slice(0, 40) || null })));
+}
+async function renderPerfil() {
+  const p = S.profile;
+  if (!p) { $("#app").innerHTML = topbar() + `<div class="empty"><div class="ic">?</div><p>Abra o Pulse no computador e entre com esta conta uma vez para criar seu perfil.</p></div>`; return; }
+  const { data: pub } = await sb.from("public_profiles").select("*").eq("id", p.id).maybeSingle();
+  const view = pub || { ...p, stats: p.stats, plan: p.show_plan ? p.plan_name || p.plan : null };
+  const gigs = S.gigs.filter((g) => g.date >= today() && g.status === "confirmado").sort((a, b) => a.date.localeCompare(b.date)).slice(0, 5).map((g) => ({ date: g.date, city: g.city }));
+  const link = `${HERE}?u=${encodeURIComponent(p.handle)}`;
+  $("#app").innerHTML = topbar() + profileCard(view, gigs, view.stats) + `
+    <div class="card" style="--i:4"><div class="sec-t">🔗 Seu link na bio</div>
+      <div class="link-box">${esc(link)}</div>
+      <div class="acts" style="display:flex;gap:10px;margin-top:10px"><button class="btn sm" id="cp" style="flex:1">Copiar</button><button class="btn sm grad" id="sh" style="flex:1">${I.share} Compartilhar</button></div>
+      ${p.is_public ? "" : `<p class="muted" style="font-size:12.5px;margin:10px 0 0">Seu perfil está privado — ative “Perfil público” no Pulse do computador para o link funcionar.</p>`}</div>
+    <div class="card" style="--i:5"><div class="sec-t">✏️ Editar rápido</div>
+      <label>Nome artístico<input id="eN" value="${esc(p.display_name)}" maxlength="40"></label>
+      <label>Cidade<input id="eC" value="${esc(p.city || "")}" maxlength="40"></label>
+      <label>Bio<textarea id="eB" maxlength="300">${esc(p.bio || "")}</textarea></label>
+      <button class="btn grad full" id="eOk">Salvar</button>
+      <p class="muted" style="font-size:12.5px;margin:10px 0 0">Avatar, banner, redes e privacidade: edite no Pulse do computador.</p></div>`;
+  $("#cp").onclick = () => navigator.clipboard.writeText(link).then(() => toast("Link copiado"));
+  $("#sh").onclick = () => (navigator.share ? navigator.share({ title: `${p.display_name} no Pulse`, url: link }).catch(() => {}) : navigator.clipboard.writeText(link).then(() => toast("Link copiado")));
+  $("#eOk").onclick = async () => {
+    const row = { display_name: $("#eN").value.trim().slice(0, 40) || p.display_name, city: $("#eC").value.trim().slice(0, 40), bio: $("#eB").value.trim().slice(0, 300) };
+    const { data, error } = await sb.from("profiles").update(row).eq("id", p.id).select("*").single();
+    if (error) return toast(error.message);
+    S.profile = data; toast("Perfil atualizado"); renderPerfil();
+  };
+}
+$$("#tabbar button").forEach((b) => (b.onclick = () => { S.tab = b.dataset.tab; render(); scrollTo(0, 0); }));
+
+/* ═══════════ Início ═══════════ */
+(async function start() {
+  const u = new URLSearchParams(location.search).get("u");
+  if (u) return publicPage(u.toLowerCase());
+  const { data: { session } } = await sb.auth.getSession();
+  if (location.search.includes("code=")) history.replaceState(null, "", HERE);
+  if (!session) return loginPage();
+  S.user = session.user;
+  app();
+  sb.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_OUT") location.replace(HERE); });
+})();
+</script>
+</body>
+</html>

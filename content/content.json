@@ -1,9 +1,85 @@
 {
   "version": 1,
-  "updated": 1797315614789,
+  "updated": 1797364279284,
   "announcement": null,
   "packs": [],
-  "plans": [],
+  "plans": [
+    {
+      "id": "free",
+      "name": "Grátis",
+      "price": 0,
+      "period": "único",
+      "description": "Tudo para começar a baixar, analisar e tocar.",
+      "features": [
+        "Downloads e Spotify liberados",
+        "Análise de BPM, tom e energia (até 500 faixas)",
+        "Até 5 playlists",
+        "Setlist Builder: sets de até 15 faixas",
+        "AI Mastering: 3 por mês",
+        "Packs grátis da Sample Store",
+        "Agenda de shows",
+        "Perfil básico na Comunidade"
+      ],
+      "cta": "",
+      "highlight": true,
+      "url": "fddfdffd"
+    },
+    {
+      "id": "pro",
+      "name": "Pro",
+      "price": 19.9,
+      "period": "mês",
+      "description": "Para quem toca toda semana. Ou R$ 179 por ano.",
+      "features": [
+        "Tudo do Grátis, sem limites",
+        "Análise ilimitada",
+        "Playlists ilimitadas",
+        "Exportar para Rekordbox e M3U",
+        "Setlist Builder com todas as curvas",
+        "AI Mastering ilimitado",
+        "20% de desconto nos packs premium",
+        "Agenda com clientes",
+        "Selo PRO e banner no perfil"
+      ],
+      "cta": "Assinar Pro",
+      "highlight": true,
+      "url": ""
+    },
+    {
+      "id": "studio",
+      "name": "Studio",
+      "price": 39.9,
+      "period": "mês",
+      "description": "Para DJs produtores. Ou R$ 359 por ano.",
+      "features": [
+        "Tudo do Pro",
+        "AI Mastering com presets personalizados",
+        "1 pack premium por mês incluso",
+        "Agenda com resumo financeiro",
+        "Selo STUDIO, verificado e destaque na Comunidade",
+        "Acesso antecipado a novidades",
+        "Suporte prioritário"
+      ],
+      "cta": "Assinar Studio",
+      "highlight": false,
+      "url": ""
+    },
+    {
+      "id": "fundador",
+      "name": "Fundador",
+      "price": 299,
+      "period": "único",
+      "description": "Vitalício e limitado: apoie o Pulse desde o começo.",
+      "features": [
+        "Tudo do Pro para sempre",
+        "Selo Fundador no perfil",
+        "Pagamento único"
+      ],
+      "cta": "Quero ser Fundador",
+      "highlight": false,
+      "url": ""
+    }
+  ],
   "donation": {
     "message": "",
     "pixKey": "",
